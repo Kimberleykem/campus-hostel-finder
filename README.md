@@ -3,7 +3,7 @@
 A progressive Django web application designed to streamline off-campus student accommodation hunting and hostel management.
 
 ## Project Proposal Overview
-1. **The problem **
+1. The problem:
    University students struggle to find verified, vacant off-campus hostels within their budget without walking from building to building, while landlords lack a centralized platform to advertise vacant rooms.
 2. **The users:**
    - **Students:** Browsing verified hostels, comparing rent prices, and booking room viewings.
