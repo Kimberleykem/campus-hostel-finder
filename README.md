@@ -1,4 +1,4 @@
-# Campus Hostel & Roommate Finder
+# Campus Hostel Finder
 
 A progressive Django web application designed to streamline off-campus student accommodation hunting and hostel management.
 
