@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register - Campus Hostel Finder</title></head>
+<body>
+    <h2>Campus Hostel Finder - Register</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create Account</button>
+    </form>
+    <p>Already registered? <a href="{% url 'login' %}">Login here</a></p>
+</body>
+</html>
