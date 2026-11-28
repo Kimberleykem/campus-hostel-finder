@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ hostel.name }} - Campus Housing Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { min-height: 100vh; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%); padding: 32px 20px; display: flex; justify-content: center; align-items: center; }
+        .card { width: 100%; max-width: 680px; background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+        .back { display: inline-block; color: #4f46e5; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-bottom: 18px; }
+        h2 { font-size: 1.85rem; font-weight: 800; color: #111827; margin-bottom: 12px; }
+        .price-tag { display: inline-block; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; margin-bottom: 20px; }
+        .info { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 20px; margin-bottom: 24px; line-height: 1.7; color: #374151; }
+        .booking-box { border-top: 1.5px solid #e5e7eb; padding-top: 22px; }
+        .booking-box h3 { font-size: 1.2rem; margin-bottom: 14px; color: #111827; }
+        form p { margin-bottom: 14px; }
+        form label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: #374151; }
+        form input { width: 100%; padding: 11px 14px; border: 1.5px solid #e5e7eb; border-radius: 12px; font-size: 0.95rem; }
+        button { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <a href="{% url 'hostel_list' %}" class="back">← Back to Hostels</a>
+    <h2>{{ hostel.name }}</h2>
+    <div class="price-tag">KES {{ hostel.monthly_rent }} / month</div>
+    <div class="info">
+        <p><strong>Location:</strong> {{ hostel.location }}</p>
+        <p><strong>Available Rooms:</strong> {{ hostel.available_rooms }}</p>
+        <p><strong>Amenities:</strong> {{ hostel.amenities }}</p>
+        {% if hostel.description %}<p><strong>Details:</strong> {{ hostel.description }}</p>{% endif %}
+    </div>
+
+    {% if user.userprofile.role != 'landlord' and hostel.available_rooms > 0 %}
+        <div class="booking-box">
+            <h3>Book a Room</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Request Booking →</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

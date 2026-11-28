@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from .forms import CustomRegistrationForm
 from .models import UserProfile
 
@@ -14,9 +15,8 @@ def register_view(request):
             phone = form.cleaned_data.get('phone_number')
 
             UserProfile.objects.create(user=user, role=role, phone_number=phone)
-            login(request, user)
-            request.session['user_role'] = role
-            return redirect('dashboard')
+            messages.success(request, "Account created successfully! Please sign in.")
+            return redirect('login')
     else:
         form = CustomRegistrationForm()
     return render(request, 'accounts/register.html', {'form': form})

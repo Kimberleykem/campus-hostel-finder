@@ -1,13 +1,289 @@
 <!DOCTYPE html>
-<html>
-<head><title>Login - Campus Hostel Finder</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Campus Hostel & Roommate Finder</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left Creative Brand Panel */
+        .brand-panel {
+            flex: 1;
+            background: linear-gradient(160deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+            color: #ffffff;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.35), transparent 70%);
+            top: -60px;
+            right: -60px;
+            border-radius: 50%;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.3), transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            border-radius: 50%;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            width: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .brand-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 20px 0 14px;
+        }
+
+        .brand-content p {
+            font-size: 0.95rem;
+            color: #c7d2fe;
+            line-height: 1.6;
+        }
+
+        .feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #e0e7ff;
+        }
+
+        /* Right Form Panel */
+        .form-panel {
+            flex: 1;
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: #6b7280;
+            font-size: 0.92rem;
+            margin-bottom: 28px;
+        }
+
+        .alert {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            margin-bottom: 20px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        form input[type="text"],
+        form input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #111827;
+            background: #f9fafb;
+            transition: all 0.2s ease;
+        }
+
+        form input[type="text"]:focus,
+        form input[type="password"]:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 13px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.5);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -6px rgba(79, 70, 229, 0.65);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .register-link a {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .register-link a:hover {
+            color: #7c3aed;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .login-wrapper {
+                flex-direction: column;
+            }
+            .brand-panel {
+                padding: 32px 28px;
+            }
+            .form-panel {
+                padding: 36px 28px;
+            }
+        }
+    </style>
+</head>
 <body>
-    <h2>Campus Hostel Finder - Login</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Login</button>
-    </form>
-    <p>New here? <a href="{% url 'register' %}">Create an account</a></p>
+
+<div class="login-wrapper">
+    <div class="brand-panel">
+        <span class="badge">Student Housing Hub</span>
+        <div class="brand-content">
+            <h1>Find Your Next Campus Home.</h1>
+            <p>Browse verified student hostels, book rooms in seconds, and connect with compatible roommates near campus.</p>
+        </div>
+        <div class="feature-pills">
+            <span class="pill">Verified Hostels</span>
+            <span class="pill">Instant Booking</span>
+            <span class="pill">Roommate Matching</span>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to manage your bookings or hostel listings.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="alert">Invalid username or password. Please try again.</div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-login">Sign In →</button>
+        </form>
+
+        <div class="register-link">
+            New to Campus Hostel Finder? <a href="{% url 'register' %}">Create an account</a>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>

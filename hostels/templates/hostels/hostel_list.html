@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Hostels - Hostel & Roommate Finder</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { min-height: 100vh; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%); padding: 28px 20px; }
+        .container { max-width: 960px; margin: 0 auto; background: #ffffff; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+        .navbar { background: #1e1b4b; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .brand { color: #ffffff; font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+        .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: #c7d2fe; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.15s; }
+        .nav-links a:hover, .nav-links a.active { color: #ffffff; }
+        .nav-btn { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff !important; padding: 8px 14px; border-radius: 10px; }
+        .content { padding: 36px 40px; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+        h2 { font-size: 1.7rem; font-weight: 800; color: #111827; }
+        .search-bar { display: flex; gap: 10px; width: 100%; max-width: 440px; }
+        .search-bar input { flex: 1; padding: 11px 16px; border: 1.5px solid #e5e7eb; border-radius: 12px; font-size: 0.92rem; background: #f9fafb; }
+        .search-bar input:focus { outline: none; border-color: #6366f1; background: #fff; }
+        .search-bar button { padding: 11px 20px; border: none; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-weight: 600; cursor: pointer; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+        .card { border: 1.5px solid #e5e7eb; border-radius: 18px; padding: 22px; background: #f8fafc; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(79,70,229,0.2); border-color: #c7d2fe; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .card h3 a { color: #1e1b4b; text-decoration: none; }
+        .card h3 a:hover { color: #4f46e5; }
+        .meta { font-size: 0.88rem; color: #4b5563; margin-bottom: 6px; }
+        .price { font-size: 1.1rem; font-weight: 800; color: #4f46e5; margin: 10px 0; }
+        .badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+        .view-btn { display: inline-block; margin-top: 14px; text-align: center; padding: 10px; border-radius: 10px; background: #1e1b4b; color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+        .empty { text-align: center; padding: 48px 20px; color: #6b7280; background: #f9fafb; border-radius: 16px; border: 1.5px dashed #d1d5db; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav class="navbar">
+        <a href="{% url 'hostel_list' %}" class="brand">Campus Housing Hub</a>
+        <div class="nav-links">
+            <a href="{% url 'hostel_list' %}" class="active">Hostels</a>
+            <a href="{% url 'roommate_list' %}">Roommate Finder</a>
+            <a href="{% url 'my_bookings' %}">Bookings</a>
+            {% if user.userprofile.role == 'landlord' %}
+                <a href="{% url 'add_hostel' %}" class="nav-btn">+ Add Hostel</a>
+            {% endif %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <div class="header-row">
+            <h2>Campus Hostels</h2>
+            <form method="get" class="search-bar">
+                <input type="text" name="q" value="{{ query }}" placeholder="Search by name or location...">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        {% if hostels %}
+            <div class="grid">
+                {% for hostel in hostels %}
+                    <div class="card">
+                        <div>
+                            <h3><a href="{% url 'hostel_detail' hostel.pk %}">{{ hostel.name }}</a></h3>
+                            <p class="meta"><strong>Location:</strong> {{ hostel.location }}</p>
+                            <div class="price">KES {{ hostel.monthly_rent }} / mo</div>
+                            <span class="badge">{{ hostel.available_rooms }} room{{ hostel.available_rooms|pluralize }} left</span>
+                        </div>
+                        <a href="{% url 'hostel_detail' hostel.pk %}" class="view-btn">View & Book →</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty">
+                <p>No hostels listed yet. {% if user.userprofile.role == 'landlord' %}Click <strong>+ Add Hostel</strong> above to publish the first one!{% endif %}</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

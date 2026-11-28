@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Hostel - Campus Housing Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { min-height: 100vh; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%); padding: 32px 20px; display: flex; justify-content: center; align-items: center; }
+        .card { width: 100%; max-width: 600px; background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+        .back { display: inline-block; color: #4f46e5; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-bottom: 16px; }
+        h2 { font-size: 1.7rem; font-weight: 800; color: #111827; margin-bottom: 20px; }
+        form p { margin-bottom: 16px; }
+        form label { display: block; font-weight: 600; font-size: 0.86rem; color: #374151; margin-bottom: 6px; }
+        form input, form textarea { width: 100%; padding: 11px 14px; border: 1.5px solid #e5e7eb; border-radius: 12px; font-size: 0.95rem; background: #f9fafb; }
+        form textarea { min-height: 90px; }
+        form input:focus, form textarea:focus { outline: none; border-color: #6366f1; background: #fff; }
+        .helptext { display: block; font-size: 0.78rem; color: #6b7280; margin-top: 4px; }
+        button { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 8px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <a href="{% url 'hostel_list' %}" class="back">← Back to Hostels</a>
+    <h2>List a New Campus Hostel</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Publish Hostel →</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Campus Housing Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { min-height: 100vh; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%); padding: 32px 20px; display: flex; justify-content: center; align-items: flex-start; }
+        .card { width: 100%; max-width: 780px; background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+        .back { display: inline-block; color: #4f46e5; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-bottom: 16px; }
+        h2 { font-size: 1.7rem; font-weight: 800; color: #111827; margin-bottom: 22px; }
+        .booking-item { border: 1.5px solid #e5e7eb; border-radius: 16px; padding: 20px; margin-bottom: 14px; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+        .booking-info p { font-size: 0.92rem; color: #374151; margin-bottom: 4px; }
+        .status { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; background: #e0e7ff; color: #3730a3; }
+        .actions a { display: inline-block; padding: 8px 14px; border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 600; color: #fff; margin-left: 6px; }
+        .approve { background: #10b981; }
+        .reject { background: #ef4444; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <a href="{% url 'hostel_list' %}" class="back">← Back to Hostels</a>
+    <h2>{% if user.userprofile.role == 'landlord' %}Incoming Student Bookings{% else %}My Hostel Bookings{% endif %}</h2>
+    {% for b in bookings %}
+        <div class="booking-item">
+            <div class="booking-info">
+                <p><strong>Hostel:</strong> {{ b.hostel.name }} • <strong>Student:</strong> {{ b.student.username }}</p>
+                <p><strong>Move-in Date:</strong> {{ b.move_in_date }} • <span class="status">{{ b.get_status_display }}</span></p>
+            </div>
+            {% if user.userprofile.role == 'landlord' and b.status == 'pending' %}
+                <div class="actions">
+                    <a href="{% url 'update_booking_status' b.pk 'approved' %}" class="approve">Approve</a>
+                    <a href="{% url 'update_booking_status' b.pk 'rejected' %}" class="reject">Reject</a>
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p style="color:#6b7280;">No bookings found yet.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
