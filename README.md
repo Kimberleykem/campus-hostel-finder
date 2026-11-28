@@ -10,6 +10,6 @@ A progressive web application designed to streamline off-campus student accommod
    - **Hostel Landlords / Caretakers:** Listing available rooms, updating vacancy statuses, and managing viewing requests.
 3. **What will users be able to do with it?**
    - Register and log in with role-based access (Student vs. Landlord).
-   - *(Upcoming)* Landlords: Create, update, and delete hostel room listings 
-   - *(Upcoming)* Students: Filter hostels by price/location, bookmark favorites in session, and submit viewing/booking forms
+   - Landlords: Create, update, and delete hostel room listings 
+   - Students: Filter hostels by price/location, bookmark favorites in session, and submit viewing/booking forms
 
