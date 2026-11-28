@@ -1,6 +1,6 @@
 # Campus Hostel Finder
 
-A progressive Django web application designed to streamline off-campus student accommodation hunting and hostel management.
+A progressive web application designed to streamline off-campus student accommodation hunting and hostel management.
 
 ## Project Proposal Overview
 1. The problem:
